@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Laavat Oy
+# Test image for one matrix entry. BASE selects the distro; ci/install-deps.sh
+# installs the packages for it.
+ARG BASE=docker.io/library/debian:trixie
+FROM ${BASE}
+ARG MESON_FROM_PIP=
+COPY install-deps.sh /tmp/install-deps.sh
+RUN MESON_FROM_PIP="$MESON_FROM_PIP" sh /tmp/install-deps.sh && rm /tmp/install-deps.sh

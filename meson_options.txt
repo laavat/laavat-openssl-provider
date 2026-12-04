@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Laavat Oy
+option('python', type : 'string', value : 'python3',
+  description : 'Python executable used to run the test suite')
